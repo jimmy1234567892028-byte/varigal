@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03140E" />
+  <title>Varigal — Kannazhaga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#03140E; --gold:#D4AF37; --gold-bright:#F3D06B; --cream:#E8E2D2; --muted:rgba(232,226,210,.55); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--cream); font-family:'Plus Jakarta Sans',sans-serif; background:radial-gradient(circle at 80% 15%,#0B3325 0%,var(--bg) 45%,#070908 100%); }
+    header { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:20px 20px 12px; border-bottom:1px solid rgba(212,175,55,.15); background:rgba(3,20,14,.86); backdrop-filter:blur(12px); }
+    .brand { display:flex; align-items:center; gap:10px; } .brand h1 { margin:0; color:var(--gold); font-family:'Cinzel',serif; font-size:1.5rem; }
+    .wave-icon { width:28px; height:20px; fill:none; stroke:var(--gold); stroke-width:2.2; stroke-linecap:round; }
+    .nav-link { border:1px solid rgba(212,175,55,.35); border-radius:20px; padding:6px 12px; color:var(--gold-bright); background:rgba(212,175,55,.12); font-size:.78rem; font-weight:600; text-decoration:none; }
+    .view { padding:18px 20px 150px; }
+    .song-header { text-align:center; margin-bottom:20px; } .song-header h2 { margin:0; color:var(--gold-bright); font-family:'Cinzel',serif; font-size:1.4rem; } .song-header p { margin-top:2px; color:var(--muted); font-size:.82rem; }
+    .toggles { display:flex; justify-content:center; gap:8px; margin-bottom:22px; }
+    .toggle-pill { border:1px solid rgba(212,175,55,.35); border-radius:20px; padding:6px 14px; color:var(--muted); background:transparent; font-size:.78rem; font-weight:600; cursor:pointer; } .toggle-pill.on { border-color:var(--gold); color:#050806; background:var(--gold); }
+    #lyricsContainer { max-width:680px; margin:auto; }
+    .lyric-block { margin-bottom:12px; border:1px solid transparent; border-radius:16px; padding:16px 12px; text-align:center; opacity:.45; cursor:pointer; transition:.3s; } .lyric-block.active { border-color:rgba(212,175,55,.25); transform:scale(1.02); opacity:1; background:rgba(212,175,55,.08); }
+    .line-tamil { margin-bottom:6px; color:var(--gold-bright); font-family:'Noto Sans Tamil',sans-serif; font-size:1.25rem; font-weight:700; } .line-tanglish { margin-bottom:4px; font-size:1rem; font-weight:500; } .line-english { color:var(--muted); font-size:.88rem; font-style:italic; }
+    .hidden { display:none!important; }
+    .player-bar { position:fixed; right:0; bottom:0; left:0; z-index:30; border-top:1px solid rgba(212,175,55,.25); padding:14px 22px 22px; background:rgba(5,12,9,.94); backdrop-filter:blur(16px); }
+    .waveform { height:28px; display:flex; align-items:center; justify-content:center; gap:3px; margin-bottom:10px; } .bar { width:3px; height:8px; border-radius:2px; background:var(--gold); transition:.2s; }
+    .controls { display:flex; align-items:center; justify-content:center; gap:28px; } .ctrl-btn { border:0; color:var(--gold); background:none; font-size:1.2rem; cursor:pointer; } .play-main { width:46px; height:46px; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; color:#040907; background:var(--gold); box-shadow:0 0 18px rgba(212,175,55,.4); font-size:1.1rem; cursor:pointer; }
+    .modal { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.75); } .modal.open { display:flex; } .modal-card { width:100%; max-width:360px; border:1px solid var(--gold); border-radius:20px; padding:22px; text-align:center; background:#081812; } .modal-card h3 { color:var(--gold-bright); font-family:'Cinzel',serif; } .modal-card p { margin-bottom:16px; line-height:1.5; }
+  </style>
+</head>
+<body>
+<header><div class="brand"><svg class="wave-icon" viewBox="0 0 36 24"><path d="M2 12 H7 L10 6 L14 20 L18 3 L22 18 L26 8 L29 12 H34" /></svg><h1>Varigal</h1></div><a class="nav-link" href="https://www.google.com/search?q=Kannazhaga+3+song+lyrics" target="_blank">Full Lyrics Search</a></header>
+<main class="view"><div class="song-header"><h2>Kannazhaga</h2><p>3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush</p></div>
+<div class="toggles"><button type="button" class="toggle-pill on" data-type="tamil" onclick="toggleScript('tamil',this)">தமிழ்</button><button type="button" class="toggle-pill on" data-type="tanglish" onclick="toggleScript('tanglish',this)">Tanglish</button><button type="button" class="toggle-pill on" data-type="english" onclick="toggleScript('english',this)">English</button></div><div id="lyricsContainer"></div></main>
+<div class="player-bar"><div class="waveform" id="waveform"></div><div class="controls"><button type="button" class="ctrl-btn" onclick="prevLine()">⏮</button><button type="button" class="play-main" id="playBtn" onclick="togglePlay()">▶</button><button type="button" class="ctrl-btn" onclick="nextLine()">⏭</button></div></div>
+<div class="modal" id="noteModal" onclick="closeModal()"><div class="modal-card" onclick="event.stopPropagation()"><h3 id="noteTitle">Poetic Meaning</h3><p id="noteBody"></p><button type="button" class="nav-link" onclick="closeModal()">Close</button></div></div>
+<script>
+const song={title:"Kannazhaga",lines:[
+{tamil:"கண்ணழகா காலழகா",tanglish:"Kannazhagaa kaalazhagaa",english:"Oh beautiful-eyed one, graceful-footed one",note:"Admires the beloved's eyes and walk with affectionate rhythm."},
+{tamil:"பொன்னழகா பெண் அழகா",tanglish:"Ponnazhagaa pen azhagaa",english:"Golden beauty, feminine grace",note:"‘Pon’ (gold) evokes warmth and radiance."},
+{tamil:"எங்கேயோ தேடி செல்லும் விரல் அழகா",tanglish:"Engeyo thedi sellum viral azhagaa",english:"The beauty of fingers wandering somewhere in search",note:"The beauty of searching, searching fingers."},
+{tamil:"எண் கைகள் கோர்த்து கொள்ளும் விதம் அழகா",tanglish:"En kaihaigal koruthu kollum vidham azhagaa",english:"The beauty of entwining hands",note:"Describes the tender beauty of holding hands."},
+{tamil:"உயிரே உயிரே உனைவிட எதுவும்",tanglish:"Uyire uyire unai vida ethuvum",english:"Oh my soul, nothing is greater than you",note:"The beloved is placed above everything else."},
+{tamil:"உயிரில் பெரிதாய் இல்லையடி",tanglish:"Uyiril peridhai illai adi",english:"Nothing is greater to my soul",note:"Affirming the beloved's unmatched place within life."},
+{tamil:"அழகே அழகே உனைவிட எதுவும்",tanglish:"Azhage azhage unai vida ethuvum",english:"Oh beauty, nothing exceeds you",note:"Emphasizes beauty without comparison."},
+{tamil:"அழகில் அழகாய் இல்லையடி",tanglish:"Azhagil azhagai illai adi",english:"Nothing is more beautiful",note:"An expression of incomparable beauty."},
+{tamil:"எங்கேயோ பார்க்கிறாய் என்னென்ன சொல்கிறாய்",tanglish:"Engeyo paarkiraai ennenna solgiraai",english:"Where are you looking, what are you saying?",note:"Curious longing toward the beloved."},
+{tamil:"எல்லைகள் தாண்டிட மாயங்கள் செய்கிறாய்",tanglish:"Ellaigal thaandidi maayangkal seygiraai",english:"Crossing boundaries, you weave enchantments",note:"The beloved's presence feels magical and boundary-breaking."},
+{tamil:"உன்னக்குள் பார்க்கிறேன், உள்ளதை சொல்கிறேன்",tanglish:"Unakkul paarkiraen, ulladhai solgiraen",english:"I look within you and speak what is inside",note:"An intimate attempt to understand the beloved."},
+{tamil:"உன்னுயிர் சேர்ந்திட நான் வழி பார்க்கிறேன்",tanglish:"Un uyir serndhida naan vazhi paarkiraen",english:"I seek a way to unite my soul with yours",note:"The desire for emotional unity."},
+{tamil:"இதழும் இதழும் இணையட்டுமே",tanglish:"Idhazhum idhazhum inaattume",english:"Let the two lips meet",note:"A direct expression of romantic intimacy."},
+{tamil:"புதிதாய் வழிகள் இல்லை",tanglish:"Pudhithaai vazhigal illai",english:"There are no new ways",note:"The lovers must follow familiar feelings."},
+{tamil:"இமமைகள் மூடி அருகினில் வா",tanglish:"Imangal moodi aruginil vaa",english:"Close your eyes and come closer",note:"An invitation to closeness and trust."},
+{tamil:"இதுபோல் எதுவும் இல்லை",tanglish:"Ithupol edhuvum illai",english:"Nothing is like this",note:"This shared moment feels unique."},
+{tamil:"உன்னகுள் பார்கவா உள்ளதை கேட்கவா",tanglish:"Unakkul paarkavaa ulladhai ketkavaa",english:"Shall I look within you or hear what is inside?",note:"A question about understanding hidden feelings."},
+{tamil:"என்னுயிர் சேர்ந்திட நான் வழி சொல்லவா",tanglish:"En uyir serndhida naan vazhi sollavaa",english:"Shall I show the way for our souls to unite?",note:"Seeks a path toward complete connection."},
+{tamil:"கண்ணழகே பேரழகே",tanglish:"Kannazhage perazhage",english:"Beautiful-eyed one, most beautiful one",note:"Reverential praise of the beloved."},
+{tamil:"பெண் அழகே என்னழகே",tanglish:"Pen azhage en azhage",english:"Beautiful woman, my beauty",note:"Affectionately claims the beloved's beauty."},
+{tamil:"உயிரே உயிரே உனைவிட எதுவும்",tanglish:"Uyire uyire unai vida ethuvum",english:"Oh my soul, nothing is greater than you",note:"A repeated declaration of supreme devotion."},
+{tamil:"உயிரில் பெரிதாய் இல்லையடி",tanglish:"Uyiril peridhai illai adi",english:"Nothing is greater in my soul",note:"The final affirmation of the beloved's importance."}
+]};
+const visibleScripts={tamil:true,tanglish:true,english:true};let activeIndex=0,isPlaying=false,playTimer=null;
+const lyricsContainer=document.getElementById("lyricsContainer"),waveform=document.getElementById("waveform"),playBtn=document.getElementById("playBtn"),noteModal=document.getElementById("noteModal"),noteBody=document.getElementById("noteBody");
+for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bar";waveform.appendChild(b)}
+function renderLyrics(){lyricsContainer.innerHTML="";song.lines.forEach((line,idx)=>{const block=document.createElement("div");block.className=`lyric-block${idx===activeIndex?" active":""}`;block.onclick=()=>{setActiveLine(idx);openModal(line.note)};[["tamil",line.tamil],["tanglish",line.tanglish],["english",line.english]].forEach(([type,text])=>{if(text){const el=document.createElement("div");el.className=`line-${type}${visibleScripts[type]?"":" hidden"}`;el.textContent=text;block.appendChild(el)}});lyricsContainer.appendChild(block)})}
+function toggleScript(type,btn){visibleScripts[type]=!visibleScripts[type];btn.classList.toggle("on",visibleScripts[type]);renderLyrics()}
+function setActiveLine(index){activeIndex=(index+song.lines.length)%song.lines.length;renderLyrics();const active=lyricsContainer.children[activeIndex];if(active)active.scrollIntoView({behavior:"smooth",block:"center"});animateWaveform(isPlaying)}
+function prevLine(){setActiveLine(activeIndex-1)}function nextLine(){setActiveLine(activeIndex+1)}
+function togglePlay(){isPlaying=!isPlaying;playBtn.textContent=isPlaying?"❚❚":"▶";clearInterval(playTimer);if(isPlaying){playTimer=setInterval(()=>setActiveLine(activeIndex+1),2600)}animateWaveform(isPlaying)}
+function animateWaveform(active){waveform.querySelectorAll(".bar").forEach((bar,i)=>{bar.style.height=active?`${6+(i*7+activeIndex*5)%21}px`:"8px"})}
+function openModal(text){noteBody.textContent=text||"No poetic note available for this line.";noteModal.classList.add("open")}
+function closeModal(){noteModal.classList.remove("open")}
+renderLyrics();
+</script>
+</body>
+</html>
