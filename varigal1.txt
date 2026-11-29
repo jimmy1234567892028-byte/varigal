@@ -2,337 +2,195 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#03140E" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Varigal — Kannazhaga</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-deep: #03140E;
-      --bg-dark: #070908;
-      --gold: #D4AF37;
-      --gold-bright: #F3D06B;
-      --gold-muted: rgba(212, 175, 55, 0.35);
-      --cream: #E8E2D2;
-      --cream-muted: rgba(232, 226, 210, 0.55);
-      --card-bg: rgba(12, 28, 22, 0.65);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 80% 15%, #0B3325 0%, var(--bg-deep) 45%, var(--bg-dark) 100%);
-      color: var(--cream);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    header {
-      padding: 20px 20px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
-      color: var(--gold);
-      letter-spacing: 1px;
-    }
-
-    .wave-icon {
-      width: 28px;
-      height: 20px;
-      stroke: var(--gold);
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-    }
-
-    .nav-link {
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--gold-muted);
-      color: var(--gold-bright);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .view {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      padding: 18px 20px 150px;
-    }
-
-    .toggles {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 22px;
-    }
-
-    .toggle-pill {
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid var(--gold-muted);
-      background: transparent;
-      color: var(--cream-muted);
-      cursor: pointer;
-    }
-
-    .toggle-pill.on {
-      background: var(--gold);
-      color: #050806;
-      border-color: var(--gold);
-    }
-
-    .song-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .song-header h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      color: var(--gold-bright);
-    }
-
-    .song-header p {
-      font-size: 0.82rem;
-      color: var(--cream-muted);
-      margin-top: 2px;
-    }
-
-    .lyric-block {
-      text-align: center;
-      padding: 16px 12px;
-      margin-bottom: 12px;
-      border-radius: 16px;
-      transition: all 0.3s ease;
-      opacity: 0.45;
-      cursor: pointer;
-    }
-
-    .lyric-block.active {
-      opacity: 1;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      transform: scale(1.02);
-    }
-
-    .line-tamil {
-      font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .line-tanglish {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--cream);
-      margin-bottom: 4px;
-    }
-
-    .line-english {
-      font-size: 0.88rem;
-      color: var(--cream-muted);
-      font-style: italic;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .player-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(5, 12, 9, 0.94);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 14px 22px 22px;
-      z-index: 30;
-    }
-
-    .waveform {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      height: 28px;
-      margin-bottom: 10px;
-    }
-
-    .bar {
-      width: 3px;
-      background: var(--gold);
-      border-radius: 2px;
-      height: 8px;
-      transition: height 0.2s ease;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-    }
-
-    .ctrl-btn {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .play-main {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #040907;
-      border: none;
-      font-size: 1.1rem;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 50;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #081812;
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 22px;
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .modal-card h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-
-    .modal-card p {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--cream);
-      margin-bottom: 16px;
-    }
+    :root{--bg-deep:#03140E;--bg-dark:#070908;--gold:#D4AF37;--gold-bright:#F3D06B;--gold-muted:rgba(212,175,55,.35);--cream:#E8E2D2;--cream-muted:rgba(232,226,210,.62)}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at 80% 15%,#0B3325 0%,var(--bg-deep) 45%,var(--bg-dark) 100%);color:var(--cream);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+    header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(212,175,55,.15);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;background:rgba(3,20,14,.72)}
+    .brand{display:flex;align-items:center;gap:10px}.brand h1{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);letter-spacing:1px}.wave-icon{width:28px;height:20px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round}
+    .nav-link,.upload-label{background:rgba(212,175,55,.12);border:1px solid var(--gold-muted);color:var(--gold-bright);padding:8px 12px;border-radius:20px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer}
+    .view{display:flex;flex:1;flex-direction:column;padding:22px 20px 210px;max-width:760px;width:100%;margin:0 auto}.song-header{text-align:center;margin-bottom:20px}.song-header h2{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold-bright)}.song-header p{font-size:.82rem;color:var(--cream-muted);margin-top:4px}
+    .audio-picker{text-align:center;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}.audio-picker input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.audio-status{width:100%;font-size:.78rem;color:var(--cream-muted);min-height:1.2em}.audio-status.error{color:#ffaaaa}
+    .toggles{display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}.toggle-pill{padding:7px 14px;border-radius:20px;font-size:.78rem;font-weight:600;border:1px solid var(--gold-muted);background:transparent;color:var(--cream-muted);cursor:pointer}.toggle-pill.on{background:var(--gold);color:#050806;border-color:var(--gold)}
+    .lyric-block{text-align:center;padding:16px 12px;margin-bottom:12px;border-radius:16px;transition:all .25s ease;opacity:.55;cursor:pointer}.lyric-block.active{opacity:1;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.25);transform:scale(1.01)}.line-tamil{font-family:'Noto Sans Tamil',sans-serif;font-size:1.25rem;font-weight:700;color:var(--gold-bright);margin-bottom:6px}.line-tanglish{font-size:1rem;font-weight:500;color:var(--cream);margin-bottom:4px}.line-english{font-size:.88rem;color:var(--cream-muted);font-style:italic}.hidden{display:none!important}
+    .player-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(5,12,9,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(212,175,55,.25);padding:12px 22px max(18px,env(safe-area-inset-bottom));z-index:30}.player-inner{max-width:760px;margin:auto}.seek-row{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--cream-muted)}input[type=range]{accent-color:var(--gold);width:100%;cursor:pointer}.waveform{display:flex;align-items:center;justify-content:center;gap:3px;height:25px;margin-bottom:6px}.bar{width:3px;background:var(--gold);border-radius:2px;height:7px;opacity:.7}.playing .bar{animation:pulse .65s ease-in-out infinite alternate}.playing .bar:nth-child(3n){animation-delay:.2s}.playing .bar:nth-child(3n + 1){animation-delay:.4s}@keyframes pulse{to{height:22px;opacity:1}}
+    .controls{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:8px}.ctrl-btn{background:none;border:none;color:var(--gold);font-size:1.25rem;cursor:pointer;padding:8px}.play-main{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#040907;border:0;font-size:1.15rem;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px rgba(212,175,55,.35)}button:focus-visible,.upload-label:focus-within{outline:2px solid var(--gold-bright);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+    @media(max-width:420px){header{padding:14px}.brand h1{font-size:1.25rem}.nav-link{font-size:.7rem;padding:7px 9px}.view{padding:18px 14px 205px}}
   </style>
 </head>
 <body>
-
   <header>
-    <div class="brand">
-      <svg class="wave-icon" viewBox="0 0 36 24" aria-hidden="true">
-        <path d="M2 12 H7 L10 6 L14 20 L18 3 L22 18 L26 8 L29 12 H34" />
-      </svg>
-      <h1>Varigal</h1>
-    </div>
-    <a class="nav-link" href="https://www.google.com/search?q=Kannazhaga+3+song+lyrics" target="_blank" rel="noopener noreferrer">Full Lyrics Search</a>
+    <div class="brand"><svg class="wave-icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M2 12 H7 L10 6 L14 20 L18 3 L22 18 L26 8 L29 12 H34" /></svg><h1>Varigal</h1></div>
+    <a class="nav-link" href="https://www.google.com/search?q=Kannazhaga+3+song+lyrics" target="_blank" rel="noopener noreferrer">Lyrics Search</a>
   </header>
 
-  <main class="view" id="playerView">
-    <div class="song-header">
-      <h2 id="currentTitle">Kannazhaga</h2>
-      <p id="currentArtist">3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush</p>
+  <main class="view">
+    <div class="song-header"><h2 id="currentTitle">Kannazhaga</h2><p id="currentArtist">3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush</p></div>
+    <div class="audio-picker">
+      <label class="upload-label" for="audioFile">Choose an audio file</label>
+      <input id="audioFile" type="file" accept="audio/*" aria-describedby="audioStatus" />
+      <p class="audio-status" id="audioStatus" aria-live="polite">Select an audio file on your device to enable playback. No audio is included in this page.</p>
     </div>
-
-    <div class="toggles">
-      <button type="button" class="toggle-pill on" data-type="tamil" onclick="toggleScript('tamil', this)">தமிழ்</button>
-      <button type="button" class="toggle-pill on" data-type="tanglish" onclick="toggleScript('tanglish', this)">Tanglish</button>
-      <button type="button" class="toggle-pill on" data-type="english" onclick="toggleScript('english', this)">English</button>
+    <div class="toggles" aria-label="Lyrics display options">
+      <button type="button" class="toggle-pill on" data-type="tamil" aria-pressed="true">தமிழ்</button>
+      <button type="button" class="toggle-pill on" data-type="tanglish" aria-pressed="true">Tanglish</button>
+      <button type="button" class="toggle-pill on" data-type="english" aria-pressed="true">English</button>
     </div>
-
     <div id="lyricsContainer"></div>
   </main>
 
-  <div class="player-bar">
-    <div class="waveform" id="waveform"></div>
-    <div class="controls">
-      <button type="button" class="ctrl-btn" onclick="prevLine()" aria-label="Previous line">⏮</button>
-      <button type="button" class="play-main" id="playBtn" onclick="togglePlay()" aria-label="Play or pause">▶</button>
-      <button type="button" class="ctrl-btn" onclick="nextLine()" aria-label="Next line">⏭</button>
+  <footer class="player-bar">
+    <div class="player-inner">
+      <div class="waveform" id="waveform" aria-hidden="true"></div>
+      <div class="seek-row"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek audio" disabled /><span id="duration">0:00</span></div>
+      <div class="controls">
+        <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous lyric line">⏮</button>
+        <button type="button" class="play-main" id="playBtn" aria-label="Play audio" disabled>▶</button>
+        <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next lyric line">⏭</button>
+      </div>
     </div>
-  </div>
-
-  <div class="modal" id="noteModal" onclick="closeModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="noteTitle">Poetic Meaning</h3>
-      <p id="noteBody"></p>
-      <button type="button" class="nav-link" onclick="closeModal()">Close</button>
-    </div>
-  </div>
+  </footer>
+  <audio id="audioPlayer" preload="metadata"></audio>
 
   <script>
+    // Use audio that you own or are licensed to play. This page does not include or create song audio.
     const song = {
-      title: "Kannazhaga",
-      artist: "3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush",
       lines: [
-        {
-          tamil: "கண்ணழகா காலழகா",
-          tanglish: "Kannazhagaa kaalazhagaa",
-          english: "Oh beautiful-eyed one, graceful-footed one",
-          note: "Admires the beloved's eyes and walk with affectionate rhythm."
-        },
-        {
-          tamil: "பொன்னழகா பெண் அழகா",
-          tanglish: "Ponnazhagaa pen azhagaa",
-          english: "Golden beauty, feminine grace",
-          note: "'Pon' (gold) evokes warmth and radiance."
-        },
-        {
-          tamil: "எங்கேயோ தேடி செல்லும் விரல் அழகா",
-          tanglish: "Engeyo thedi
+        { tamil: 'கண்ணழகா காலழகா', tanglish: 'Kannazhagaa kaalazhagaa', english: 'Oh beautiful-eyed one, graceful-footed one' },
+        { tamil: 'பொன்னழகா பெண் அழகா', tanglish: 'Ponnazhagaa pen azhagaa', english: 'Golden beauty, feminine grace' }
+      ]
+    };
+    const audio = document.getElementById('audioPlayer');
+    const fileInput = document.getElementById('audioFile');
+    const playBtn = document.getElementById('playBtn');
+    const seekBar = document.getElementById('seekBar');
+    const status = document.getElementById('audioStatus');
+    const waveform = document.getElementById('waveform');
+    let activeLine = 0;
+    let objectUrl = null;
+    let seeking = false;
+
+    for (let i = 0; i < 36; i++) {
+      const bar = document.createElement('span');
+      bar.className = 'bar';
+      waveform.appendChild(bar);
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function renderLyrics() {
+      const container = document.getElementById('lyricsContainer');
+      container.replaceChildren();
+      song.lines.forEach((line, index) => {
+        const block = document.createElement('section');
+        block.className = `lyric-block${index === activeLine ? ' active' : ''}`;
+        block.tabIndex = 0;
+        block.setAttribute('role', 'button');
+        block.setAttribute('aria-label', `Select lyric line ${index + 1}`);
+        block.innerHTML = `<p class="line-tamil">${line.tamil}</p><p class="line-tanglish">${line.tanglish}</p><p class="line-english">${line.english}</p>`;
+        block.addEventListener('click', () => setActiveLine(index));
+        block.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setActiveLine(index); }
+        });
+        container.appendChild(block);
+      });
+      applyScriptVisibility();
+    }
+
+    function setActiveLine(index) {
+      activeLine = Math.max(0, Math.min(song.lines.length - 1, index));
+      document.querySelectorAll('.lyric-block').forEach((block, i) => {
+        block.classList.toggle('active', i === activeLine);
+      });
+    }
+
+    function applyScriptVisibility() {
+      document.querySelectorAll('.toggle-pill').forEach(button => {
+        const enabled = button.classList.contains('on');
+        document.querySelectorAll(`.line-${button.dataset.type}`).forEach(line => line.classList.toggle('hidden', !enabled));
+        button.setAttribute('aria-pressed', String(enabled));
+      });
+    }
+
+    document.querySelectorAll('.toggle-pill').forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('on');
+        applyScriptVisibility();
+      });
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(file);
+      audio.src = objectUrl;
+      audio.load();
+      status.classList.remove('error');
+      status.textContent = `Ready to play: ${file.name}`;
+      playBtn.disabled = false;
+      seekBar.disabled = false;
+    });
+
+    playBtn.addEventListener('click', async () => {
+      if (!audio.src) return;
+      if (audio.paused) {
+        try { await audio.play(); }
+        catch { status.classList.add('error'); status.textContent = 'Playback could not start. Please choose another audio file.'; }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      playBtn.textContent = 'Ⅱ';
+      playBtn.setAttribute('aria-label', 'Pause audio');
+      waveform.classList.add('playing');
+    });
+    audio.addEventListener('pause', () => {
+      playBtn.textContent = '▶';
+      playBtn.setAttribute('aria-label', 'Play audio');
+      waveform.classList.remove('playing');
+    });
+    audio.addEventListener('loadedmetadata', () => {
+      document.getElementById('duration').textContent = formatTime(audio.duration);
+    });
+    audio.addEventListener('timeupdate', () => {
+      document.getElementById('currentTime').textContent = formatTime(audio.currentTime);
+      if (!seeking && Number.isFinite(audio.duration) && audio.duration > 0) {
+        seekBar.value = Math.round((audio.currentTime / audio.duration) * 1000);
+      }
+    });
+    audio.addEventListener('ended', () => { seekBar.value = 1000; });
+    audio.addEventListener('error', () => {
+      if (audio.src) {
+        status.classList.add('error');
+        status.textContent = 'This audio file could not be played. Try a supported audio format.';
+      }
+    });
+    seekBar.addEventListener('input', () => {
+      seeking = true;
+      if (Number.isFinite(audio.duration)) {
+        document.getElementById('currentTime').textContent = formatTime((seekBar.value / 1000) * audio.duration);
+      }
+    });
+    seekBar.addEventListener('change', () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = (seekBar.value / 1000) * audio.duration;
+      seeking = false;
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => setActiveLine(activeLine - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => setActiveLine(activeLine + 1));
+    window.addEventListener('beforeunload', () => { if (objectUrl) URL.revokeObjectURL(objectUrl); });
+    renderLyrics();
+  </script>
+</body>
+</html>
