@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03140E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Varigal — Kannazhaga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #03140E;
+      --bg-dark: #070908;
+      --gold: #D4AF37;
+      --gold-bright: #F3D06B;
+      --gold-muted: rgba(212, 175, 55, 0.35);
+      --cream: #E8E2D2;
+      --cream-muted: rgba(232, 226, 210, 0.55);
+      --card-bg: rgba(12, 28, 22, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 80% 15%, #0B3325 0%, var(--bg-deep) 45%, var(--bg-dark) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .wave-icon {
+      width: 28px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .nav-link {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-muted);
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .view {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 18px 20px 150px;
+    }
+
+    .toggles {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .toggle-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--gold-muted);
+      background: transparent;
+      color: var(--cream-muted);
+      cursor: pointer;
+    }
+
+    .toggle-pill.on {
+      background: var(--gold);
+      color: #050806;
+      border-color: var(--gold);
+    }
+
+    .song-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .song-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-bright);
+    }
+
+    .song-header p {
+      font-size: 0.82rem;
+      color: var(--cream-muted);
+      margin-top: 2px;
+    }
+
+    .lyric-block {
+      text-align: center;
+      padding: 16px 12px;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      opacity: 0.45;
+      cursor: pointer;
+    }
+
+    .lyric-block.active {
+      opacity: 1;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transform: scale(1.02);
+    }
+
+    .line-tamil {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .line-tanglish {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .line-english {
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+      font-style: italic;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(5, 12, 9, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 14px 22px 22px;
+      z-index: 30;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 28px;
+      margin-bottom: 10px;
+    }
+
+    .bar {
+      width: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      height: 8px;
+      transition: height 0.2s ease;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .play-main {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #040907;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #081812;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg class="wave-icon" viewBox="0 0 36 24" aria-hidden="true">
+        <path d="M2 12 H7 L10 6 L14 20 L18 3 L22 18 L26 8 L29 12 H34" />
+      </svg>
+      <h1>Varigal</h1>
+    </div>
+    <a class="nav-link" href="https://www.google.com/search?q=Kannazhaga+3+song+lyrics" target="_blank" rel="noopener noreferrer">Full Lyrics Search</a>
+  </header>
+
+  <main class="view" id="playerView">
+    <div class="song-header">
+      <h2 id="currentTitle">Kannazhaga</h2>
+      <p id="currentArtist">3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush</p>
+    </div>
+
+    <div class="toggles">
+      <button type="button" class="toggle-pill on" data-type="tamil" onclick="toggleScript('tamil', this)">தமிழ்</button>
+      <button type="button" class="toggle-pill on" data-type="tanglish" onclick="toggleScript('tanglish', this)">Tanglish</button>
+      <button type="button" class="toggle-pill on" data-type="english" onclick="toggleScript('english', this)">English</button>
+    </div>
+
+    <div id="lyricsContainer"></div>
+  </main>
+
+  <div class="player-bar">
+    <div class="waveform" id="waveform"></div>
+    <div class="controls">
+      <button type="button" class="ctrl-btn" onclick="prevLine()" aria-label="Previous line">⏮</button>
+      <button type="button" class="play-main" id="playBtn" onclick="togglePlay()" aria-label="Play or pause">▶</button>
+      <button type="button" class="ctrl-btn" onclick="nextLine()" aria-label="Next line">⏭</button>
+    </div>
+  </div>
+
+  <div class="modal" id="noteModal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="noteTitle">Poetic Meaning</h3>
+      <p id="noteBody"></p>
+      <button type="button" class="nav-link" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const song = {
+      title: "Kannazhaga",
+      artist: "3 (Moonu) • Anirudh Ravichander • Lyrics by Dhanush",
+      lines: [
+        {
+          tamil: "கண்ணழகா காலழகா",
+          tanglish: "Kannazhagaa kaalazhagaa",
+          english: "Oh beautiful-eyed one, graceful-footed one",
+          note: "Admires the beloved's eyes and walk with affectionate rhythm."
+        },
+        {
+          tamil: "பொன்னழகா பெண் அழகா",
+          tanglish: "Ponnazhagaa pen azhagaa",
+          english: "Golden beauty, feminine grace",
+          note: "'Pon' (gold) evokes warmth and radiance."
+        },
+        {
+          tamil: "எங்கேயோ தேடி செல்லும் விரல் அழகா",
+          tanglish: "Engeyo thedi
